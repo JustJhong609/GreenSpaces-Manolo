@@ -1,0 +1,484 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap");
+
+:root {
+  font-family: "Outfit", "Segoe UI", sans-serif;
+  color: #132018;
+  background: #edf3ef;
+  --accent: #2b6a46;
+  --accent-strong: #17442c;
+  --panel-bg: rgba(247, 251, 248, 0.82);
+  --panel-border: rgba(92, 122, 102, 0.2);
+  --text-soft: #4b6052;
+  --shadow-soft: 0 14px 34px rgba(20, 42, 29, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 14% 16%, rgba(146, 189, 160, 0.34), transparent 33%),
+    radial-gradient(circle at 86% 76%, rgba(126, 166, 139, 0.2), transparent 44%),
+    linear-gradient(145deg, #eaf2eb, #f8faf7);
+}
+
+.app-shell {
+  width: 100%;
+  height: 100vh;
+  padding: 0.95rem;
+}
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  box-shadow: 0 22px 46px rgba(34, 57, 44, 0.22);
+  border: 1px solid rgba(94, 120, 105, 0.2);
+}
+
+.control-overlay {
+  position: absolute;
+  z-index: 1000;
+  top: 0.9rem;
+  left: 0.9rem;
+  width: min(392px, calc(100% - 1.8rem));
+}
+
+.control-panel {
+  max-height: calc(100vh - 5.4rem);
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 1.05rem;
+  backdrop-filter: blur(10px);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.control-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.control-panel::-webkit-scrollbar-thumb {
+  background: rgba(104, 132, 114, 0.46);
+  border-radius: 999px;
+}
+
+.panel-header {
+  margin-bottom: 0.8rem;
+}
+
+.panel-badge {
+  margin: 0;
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2e5b43;
+  padding: 0.2rem 0.45rem;
+  background: #deebdf;
+  border-radius: 999px;
+}
+
+.app-title {
+  margin: 0.5rem 0 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.01em;
+}
+
+.app-subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 0.84rem;
+  color: var(--text-soft);
+}
+
+.filter-card {
+  margin-top: 1rem;
+}
+
+.filter-label {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.chip-row {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-chip {
+  border: 1px solid #bfd3c2;
+  border-radius: 999px;
+  background: rgba(245, 250, 246, 0.86);
+  color: #244435;
+  padding: 0.32rem 0.65rem;
+  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+  transform: translateY(-1px);
+  border-color: #95b9a2;
+}
+
+.filter-chip.active {
+  background: #295f42;
+  color: #eef9f1;
+  border-color: #295f42;
+}
+
+.chip-count {
+  border-radius: 999px;
+  min-width: 1.2rem;
+  line-height: 1;
+  padding: 0.2rem 0.3rem;
+  text-align: center;
+  font-size: 0.68rem;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.legend-block {
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed #c6d6c9;
+}
+
+.legend-title {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.legend-list {
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  font-size: 0.77rem;
+  color: #2f4638;
+}
+
+.legend-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 30, 19, 0.3);
+}
+
+.legend-dot.park {
+  background: #1ea75e;
+}
+
+.legend-dot.trees {
+  background: #0c6b3d;
+}
+
+.legend-dot.garden {
+  background: #7ecf89;
+}
+
+.legend-dot.vacant-lot {
+  background: #7a8280;
+}
+
+.coords-card {
+  margin-top: 0.95rem;
+  background: #ffffff;
+  border: 1px solid #d8e3d7;
+  border-radius: 0.7rem;
+  padding: 0.6rem 0.7rem;
+}
+
+.coords-title {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--text-soft);
+}
+
+.coords-value {
+  margin: 0.24rem 0 0;
+  font-size: 0.82rem;
+  color: #203d2f;
+  font-weight: 500;
+}
+
+.coords-empty {
+  margin: 0.24rem 0 0;
+  font-size: 0.79rem;
+  color: #708273;
+}
+
+.add-card {
+  margin-top: 0.9rem;
+  padding: 0.75rem;
+  border-radius: 0.8rem;
+  background: #f1f8f2;
+  border: 1px solid #cadccf;
+}
+
+.add-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #214834;
+}
+
+.form-label {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: #486250;
+}
+
+.form-input {
+  width: 100%;
+  margin-top: 0.3rem;
+  border-radius: 0.6rem;
+  border: 1px solid #bfd1c3;
+  background: #fff;
+  color: #193326;
+  padding: 0.52rem 0.58rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+}
+
+.form-input:focus {
+  outline: 2px solid #bfdcc8;
+  border-color: #98b8a2;
+}
+
+.form-textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.add-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.button-primary,
+.button-secondary {
+  border: 0;
+  border-radius: 0.62rem;
+  padding: 0.52rem 0.65rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.button-primary {
+  flex: 1;
+  background: #2a6845;
+  color: #f4fbf5;
+}
+
+.button-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button-secondary {
+  background: #e4eee6;
+  color: #244133;
+}
+
+.panel-tip {
+  margin: 0.8rem 0 0;
+  font-size: 0.75rem;
+  color: #49604f;
+  line-height: 1.4;
+}
+
+.map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.map-canvas.add-mode {
+  cursor: crosshair;
+}
+
+.fab-button {
+  position: absolute;
+  z-index: 1000;
+  right: 1rem;
+  bottom: 1rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.72rem 1rem;
+  background: #1f5f3c;
+  color: #f4fcf5;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(19, 46, 31, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.fab-button:hover {
+  transform: translateY(-1px);
+}
+
+.fab-button.active {
+  background: #133e29;
+}
+
+.marker-icon-wrapper {
+  background: transparent;
+  border: 0;
+}
+
+.marker-dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid #f6fff9;
+  box-shadow: 0 3px 9px rgba(13, 28, 20, 0.33);
+}
+
+.marker-dot.marker-park {
+  background: #1ea75e;
+}
+
+.marker-dot.marker-trees {
+  background: #0c6b3d;
+}
+
+.marker-dot.marker-garden {
+  background: #84d694;
+}
+
+.marker-dot.marker-vacant-lot {
+  background: #7a8280;
+}
+
+.marker-dot.marker-default {
+  background: #366f52;
+}
+
+.custom-popup .leaflet-popup-content-wrapper {
+  border-radius: 0.82rem;
+  box-shadow: 0 12px 30px rgba(22, 38, 29, 0.24);
+}
+
+.leaflet-top.leaflet-right {
+  top: 0.9rem;
+  right: 0.9rem;
+}
+
+.leaflet-control-zoom {
+  border: 0;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(18, 38, 28, 0.28);
+}
+
+.leaflet-control-zoom a {
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  border: 0;
+  color: #1f4a32;
+  background: rgba(247, 252, 248, 0.95);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #e5f0e7;
+  color: #123d27;
+}
+
+.leaflet-control-zoom a.leaflet-disabled {
+  background: rgba(232, 240, 233, 0.88);
+  color: #8ca095;
+}
+
+.popup-body {
+  display: grid;
+  gap: 0.24rem;
+  min-width: 210px;
+}
+
+.popup-body h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.popup-body p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #2f4437;
+}
+
+.popup-type {
+  text-transform: uppercase;
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
+  color: #5d7363;
+}
+
+.popup-coords {
+  margin-top: 0.2rem;
+  color: #506554;
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 0.55rem;
+  }
+
+  .control-overlay {
+    left: 0.55rem;
+    top: 0.55rem;
+    width: min(94%, 380px);
+  }
+
+  .control-panel {
+    max-height: calc(100vh - 9rem);
+    padding: 0.82rem;
+  }
+
+  .app-title {
+    font-size: 1.15rem;
+  }
+
+  .legend-list {
+    grid-template-columns: 1fr;
+  }
+
+  .fab-button {
+    right: 0.7rem;
+    bottom: 0.7rem;
+    padding: 0.68rem 0.86rem;
+  }
+}

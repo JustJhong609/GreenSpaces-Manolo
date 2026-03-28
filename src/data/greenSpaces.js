@@ -1,0 +1,42 @@
+export const mockGreenSpaces = [
+  {
+    id: 1,
+    name: "Manolo Town Plaza",
+    type: "park",
+    description: "Public plaza with open grass and shaded sitting areas.",
+    latitude: 8.3699,
+    longitude: 124.8648,
+  },
+  {
+    id: 2,
+    name: "Barangay Tankulan Community Garden",
+    type: "garden",
+    description: "Small vegetable and ornamental community garden.",
+    latitude: 8.3658,
+    longitude: 124.8534,
+  },
+  {
+    id: 3,
+    name: "Riverside Tree Belt",
+    type: "trees",
+    description: "Linear tree cover near the stream used as a cooling corridor.",
+    latitude: 8.3772,
+    longitude: 124.8721,
+  },
+  {
+    id: 4,
+    name: "Unused Open Lot - Poblacion",
+    type: "vacant lot",
+    description: "Vacant lot with potential for pocket park conversion.",
+    latitude: 8.3725,
+    longitude: 124.8604,
+  },
+  {
+    id: 5,
+    name: "School Perimeter Greens",
+    type: "trees",
+    description: "Mature trees around school boundary.",
+    latitude: 8.3614,
+    longitude: 124.8673,
+  },
+];
