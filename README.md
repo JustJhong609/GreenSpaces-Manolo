@@ -68,6 +68,37 @@ Frontend-only web GIS starter project for mapping urban green spaces in Manolo F
 
 3. Open the local URL shown in your terminal (usually `http://localhost:5173`).
 
+## Deploy To Vercel
+
+This project is pre-configured for Vercel using `vercel.json`.
+
+### Option 1: Deploy from Vercel dashboard
+
+1. Push this repo/branch to GitHub.
+2. In Vercel, click **Add New Project** and import this repository.
+3. Framework preset: **Vite** (auto-detected).
+4. Build command: `npm run build`
+5. Output directory: `dist`
+6. Deploy.
+
+### Option 2: Deploy with Vercel CLI
+
+```bash
+npm i -g vercel
+vercel
+```
+
+Then for production:
+
+```bash
+vercel --prod
+```
+
+### Notes
+
+- SPA rewrite support is configured in `vercel.json`.
+- Marker data persistence uses browser `localStorage`, so it is per-device/per-browser.
+
 ## Notes For Future Backend Integration
 
 - Current marker model is API-ready (`id`, `name`, `type`, `description`, `latitude`, `longitude`).

@@ -21,7 +21,14 @@ function getMarkerIcon(type) {
   });
 }
 
-function MarkerItem({ marker, autoOpenMarkerId, focusedMarkerId, onFocusMarker }) {
+function MarkerItem({
+  marker,
+  autoOpenMarkerId,
+  focusedMarkerId,
+  onFocusMarker,
+  onEditMarker,
+  onDeleteMarker,
+}) {
   const markerRef = useRef(null);
   const markerIcon = useMemo(() => getMarkerIcon(marker.type), [marker.type]);
 
@@ -50,6 +57,22 @@ function MarkerItem({ marker, autoOpenMarkerId, focusedMarkerId, onFocusMarker }
             <p className="popup-coords">
               {marker.latitude.toFixed(6)}, {marker.longitude.toFixed(6)}
             </p>
+            <div className="popup-actions">
+              <button
+                type="button"
+                className="popup-action edit"
+                onClick={() => onEditMarker(marker)}
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                className="popup-action delete"
+                onClick={() => onDeleteMarker(marker)}
+              >
+                Delete
+              </button>
+            </div>
           </div>
         </Popup>
       </Marker>
@@ -70,7 +93,14 @@ function MarkerItem({ marker, autoOpenMarkerId, focusedMarkerId, onFocusMarker }
   );
 }
 
-function MarkerLayer({ markers, autoOpenMarkerId, focusedMarkerId, onFocusMarker }) {
+function MarkerLayer({
+  markers,
+  autoOpenMarkerId,
+  focusedMarkerId,
+  onFocusMarker,
+  onEditMarker,
+  onDeleteMarker,
+}) {
   return (
     <>
       {markers.map((marker) => (
@@ -80,6 +110,8 @@ function MarkerLayer({ markers, autoOpenMarkerId, focusedMarkerId, onFocusMarker
           autoOpenMarkerId={autoOpenMarkerId}
           focusedMarkerId={focusedMarkerId}
           onFocusMarker={onFocusMarker}
+          onEditMarker={onEditMarker}
+          onDeleteMarker={onDeleteMarker}
         />
       ))}
     </>
