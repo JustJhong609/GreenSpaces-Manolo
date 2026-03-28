@@ -2,6 +2,7 @@ import { MapContainer, TileLayer, ZoomControl } from "react-leaflet";
 import MarkerLayer from "./MarkerLayer";
 import AddMarkerHandler from "./AddMarkerHandler";
 import ControlPanel from "./ControlPanel";
+import AnalyticsModal from "./AnalyticsModal";
 
 const MANOLO_CENTER = [8.3692, 124.8651];
 
@@ -23,6 +24,12 @@ function MapView({
   autoOpenMarkerId,
   focusedMarkerId,
   onFocusMarker,
+  onEditMarker,
+  onDeleteMarker,
+  isAnalyticsOpen,
+  onOpenAnalytics,
+  onCloseAnalytics,
+  analytics,
 }) {
   const visibleMarkers =
     selectedType === "all"
@@ -44,6 +51,7 @@ function MapView({
           onDraftChange={onDraftChange}
           onSaveMarker={onSaveMarker}
           onCancelAdd={onCancelAdd}
+          onOpenAnalytics={onOpenAnalytics}
         />
       </div>
 
@@ -65,6 +73,8 @@ function MapView({
           autoOpenMarkerId={autoOpenMarkerId}
           focusedMarkerId={focusedMarkerId}
           onFocusMarker={onFocusMarker}
+          onEditMarker={onEditMarker}
+          onDeleteMarker={onDeleteMarker}
         />
         <AddMarkerHandler onMapClick={onMapClick} />
       </MapContainer>
@@ -76,6 +86,12 @@ function MapView({
       >
         {isAddMode ? "Add Mode ON" : "Add Marker"}
       </button>
+
+      <AnalyticsModal
+        isOpen={isAnalyticsOpen}
+        onClose={onCloseAnalytics}
+        analytics={analytics}
+      />
     </div>
   );
 }

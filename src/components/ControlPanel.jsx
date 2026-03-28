@@ -27,6 +27,7 @@ function ControlPanel({
   onDraftChange,
   onSaveMarker,
   onCancelAdd,
+  onOpenAnalytics,
 }) {
   return (
     <section className="control-panel">
@@ -126,6 +127,10 @@ function ControlPanel({
           ? "Click the map to choose a location, then complete the form."
           : "Enable Add Marker Mode using the map button to avoid accidental placement."}
       </p>
+
+      <button type="button" className="panel-action-button" onClick={onOpenAnalytics}>
+        View Marker Analytics
+      </button>
     </section>
   );
 }
